@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render measured README results from independently validated reports."""
+"""Render the measured results table from independently validated reports."""
 
 import argparse
 import json
@@ -29,7 +29,7 @@ def section():
             f"{report['latency_ms']['p95']:.1f} / {report['latency_ms']['p99']:.1f} ms"
         )
         result = "Pass" if report["qualified"] else "Not qualified"
-        link = f"evidence/performance/{report['run_id']}/report.json"
+        link = f"../evidence/performance/{report['run_id']}/report.json"
         rows.append(
             f"| [{label} ({report['run_id'].split('-')[-1]})]({link}) | {work} | {latency} | {result} |"
         )
@@ -56,7 +56,7 @@ def section():
         f"{mixed['journals']:,} balanced journals and {mixed['refunds']:,} refunds. Failed higher-rate studies remain retained.",
         f"The stress snapshot recorded {stress['pending_events_at_snapshot']:,} pending events at its bounded drain deadline.",
         "None of these studies establishes the 25K/s target. See",
-        "[the method, failed runs and limits](docs/performance.md).",
+        "[the method, failed runs and limits](#local-performance-method-and-results).",
     ]
     return "\n".join(rows)
 
@@ -65,15 +65,15 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    path = ROOT / "README.md"
+    path = ROOT / "docs/performance.md"
     old = path.read_text()
     before, remainder = old.split(START, 1)
     _, after = remainder.split(END, 1)
     updated = before + START + "\n" + section() + "\n" + END + after
     if args.check:
         if old != updated:
-            raise SystemExit("README performance numbers differ from validated reports")
-        print("README performance numbers match validated reports")
+            raise SystemExit("Published performance numbers differ from validated reports")
+        print("Published performance numbers match validated reports")
     else:
         path.write_text(updated)
 
