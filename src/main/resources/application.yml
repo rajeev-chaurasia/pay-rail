@@ -28,7 +28,10 @@ spring:
       group-id: payrail
       auto-offset-reset: earliest
       enable-auto-commit: false
-      properties.isolation.level: read_committed
+      properties:
+        isolation.level: read_committed
+        # Kafka's default keeps a killed server's work waiting for 45 seconds.
+        session.timeout.ms: 10000
   http.converters.preferred-json-mapper: jackson2
   jackson2:
     deserialization.accept-float-as-int: false
