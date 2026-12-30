@@ -1,6 +1,6 @@
-FROM eclipse-temurin:17-jre@sha256:cd97df8431db59b12c5ded535294c9b5fb6d9caddb85aeba703c2660ff20d0dc
-RUN apt-get update && apt-get install -y --no-install-recommends --only-upgrade \
-    libfreetype6=2.14.2+dfsg-1ubuntu0.2 libpng16-16t64=1.6.57-1ubuntu0.1 \
+FROM eclipse-temurin:17-jre@sha256:7b3f930567d8ba7b2abb76dda6a57a4ee8d626e561358e59913dd10a86284acf
+# Take the current security fixes at build time; pinned package versions disappear from the archive.
+RUN apt-get update && apt-get upgrade -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/* && rm -f /usr/bin/pebble
 WORKDIR /app
 COPY target/payrail-*.jar app.jar
