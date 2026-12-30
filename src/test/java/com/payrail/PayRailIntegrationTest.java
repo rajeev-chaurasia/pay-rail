@@ -13,11 +13,14 @@ import com.payrail.auth.TenantContext;
 import com.payrail.domain.PaymentIntent;
 import com.payrail.migration.PaymentV2Service;
 import com.payrail.outbox.OutboxRepository;
+import com.payrail.outbox.ProviderWorker;
+import com.payrail.outbox.StuckPayments;
 import com.payrail.service.CreatePaymentCommand;
 import com.payrail.service.IdempotencyService;
 import com.payrail.service.PaymentService;
 import com.payrail.service.ProviderCompletion;
 import com.payrail.service.SimulatedProvider;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.Callable;
@@ -71,6 +74,8 @@ class PayRailIntegrationTest {
   @Autowired PaymentV2Service migration;
   @Autowired OutboxRepository outbox;
   @Autowired SimulatedProvider provider;
+  @Autowired ProviderWorker worker;
+  @Autowired StuckPayments stuckPayments;
   @Autowired MockMvc http;
   @Autowired ApiKeyHasher apiKeyHasher;
 
@@ -723,12 +728,11 @@ class PayRailIntegrationTest {
     var payment = create(700, "usd", "automatic");
     payments.confirm(payment.id());
     String stable = "tenant_demo:" + payment.id();
-    assertThatThrownBy(() -> provider.authorize(stable))
+    assertThatThrownBy(() -> provider.authorize(stable, false))
         .isInstanceOf(SimulatedProvider.ProviderAmbiguousException.class);
-    String reference = provider.authorize(stable);
+    var answer = provider.authorize(stable, false);
     var completion =
-        new ProviderCompletion(
-            "campaign", "campaign-event", "tenant_demo", payment.id(), reference);
+        new ProviderCompletion("campaign", "campaign-event", "tenant_demo", payment.id(), answer);
     int attempts = Integer.getInteger("payrail.providerRedeliveries", 10000);
     assertThat(attempts).isBetween(1, 1000000);
     var pool = Executors.newFixedThreadPool(8);
@@ -868,11 +872,11 @@ class PayRailIntegrationTest {
     PaymentIntent p = create(700, "usd", "automatic");
     payments.confirm(p.id());
     String stable = "tenant_demo:" + p.id();
-    assertThatThrownBy(() -> provider.authorize(stable))
+    assertThatThrownBy(() -> provider.authorize(stable, false))
         .isInstanceOf(SimulatedProvider.ProviderAmbiguousException.class);
-    String reference = provider.authorize(stable);
+    var answer = provider.authorize(stable, false);
     ProviderCompletion completion =
-        new ProviderCompletion("provider-test", "evt-provider", "tenant_demo", p.id(), reference);
+        new ProviderCompletion("provider-test", "evt-provider", "tenant_demo", p.id(), answer);
     payments.completeProvider(completion);
     payments.completeProvider(completion);
     assertThat(
@@ -890,7 +894,60 @@ class PayRailIntegrationTest {
     assertThat(
             jdbc.queryForObject(
                 "select provider_reference from payment_intents where id=?", String.class, p.id()))
-        .isEqualTo(reference);
+        .isEqualTo(answer.reference());
+  }
+
+  @Test
+  void declinedCardFailsThePaymentWithoutMovingMoney() throws Exception {
+    PaymentIntent p = createWithCard("declined");
+    payments.confirm(p.id());
+    assertThatThrownBy(() -> worker.onEvent(providerRequest(p), null))
+        .isInstanceOf(SimulatedProvider.ProviderAmbiguousException.class);
+    worker.onEvent(providerRequest(p), null);
+    worker.onEvent(providerRequest(p), null);
+    PaymentIntent failed = payments.get(p.id());
+    assertThat(failed.status().wire()).isEqualTo("failed");
+    assertThat(failed.amountReceived()).isZero();
+    assertThat(count("ledger_transactions")).isZero();
+    assertThat(count("simulated_provider_operations")).isEqualTo(1);
+    assertThat(count("outbox_events where event_type='payment_intent.failed'")).isEqualTo(1);
+    assertThatThrownBy(() -> payments.refund(p.id(), 100)).isInstanceOf(ApiException.class);
+    assertThatThrownBy(() -> payments.confirm(p.id())).isInstanceOf(ApiException.class);
+  }
+
+  @Test
+  void paymentWithALostMessageIsFinishedOnceEvenIfTheMessageArrivesLater() throws Exception {
+    PaymentIntent p = createWithCard("approved");
+    payments.confirm(p.id());
+    stuckPayments.finish(Duration.ofMinutes(2));
+    assertThat(payments.get(p.id()).status().wire()).isEqualTo("processing");
+    jdbc.update("update payment_intents set updated_at=now()-interval '3 minutes'");
+    stuckPayments.finish(Duration.ofMinutes(2));
+    assertThat(payments.get(p.id()).status().wire()).isEqualTo("processing");
+    stuckPayments.finish(Duration.ofMinutes(2));
+    worker.onEvent(providerRequest(p), null);
+    stuckPayments.finish(Duration.ofMinutes(2));
+    assertThat(payments.get(p.id()).status().wire()).isEqualTo("succeeded");
+    assertThat(payments.get(p.id()).amountReceived()).isEqualTo(700);
+    assertThat(count("ledger_transactions")).isEqualTo(1);
+    assertThat(count("simulated_provider_operations")).isEqualTo(1);
+  }
+
+  private PaymentIntent createWithCard(String card) {
+    return payments.create(
+        new CreatePaymentCommand(
+            700, "usd", "automatic", mapper.createObjectNode().put("test_card", card)));
+  }
+
+  private String providerRequest(PaymentIntent p) {
+    return jdbc.queryForObject(
+        "select payload::text from outbox_events where aggregate_id=? and event_type='provider.authorization.requested'",
+        String.class,
+        p.id());
+  }
+
+  private long count(String table) {
+    return jdbc.queryForObject("select count(*) from " + table, Long.class);
   }
 
   @Test
@@ -898,12 +955,12 @@ class PayRailIntegrationTest {
     PaymentIntent payment = create(700, "usd", "automatic");
     payments.confirm(payment.id());
     String stableKey = "tenant_demo:" + payment.id();
-    assertThatThrownBy(() -> provider.authorize(stableKey))
+    assertThatThrownBy(() -> provider.authorize(stableKey, false))
         .isInstanceOf(SimulatedProvider.ProviderAmbiguousException.class);
-    String providerReference = provider.authorize(stableKey);
+    var answer = provider.authorize(stableKey, false);
     payments.completeProvider(
         new ProviderCompletion(
-            "inspection-test", "evt-inspection", "tenant_demo", payment.id(), providerReference));
+            "inspection-test", "evt-inspection", "tenant_demo", payment.id(), answer));
     payments.refund(payment.id(), 200);
 
     http.perform(
@@ -925,13 +982,13 @@ class PayRailIntegrationTest {
         .andExpect(jsonPath("$.events[0].type").value("payment_intent.created"))
         .andExpect(jsonPath("$.events[0].sequence").value(1))
         .andExpect(jsonPath("$.providerOperations.length()").value(1))
-        .andExpect(jsonPath("$.providerOperations[0].reference").value(providerReference))
+        .andExpect(jsonPath("$.providerOperations[0].reference").value(answer.reference()))
         .andExpect(jsonPath("$.providerOperations[0].outcome").value("accepted"))
         .andExpect(jsonPath("$..payload").doesNotExist())
         .andExpect(jsonPath("$..stableKey").doesNotExist());
 
     assertInspectionLedgerBalanced(payment.id());
-    assertOtherTenantCannotInspect(payment.id(), providerReference);
+    assertOtherTenantCannotInspect(payment.id(), answer.reference());
   }
 
   @Test

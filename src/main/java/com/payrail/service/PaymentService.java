@@ -192,15 +192,18 @@ public class PaymentService {
     PaymentIntent old =
         repository.lock(completion.tenantId(), completion.paymentId()).orElseThrow(this::notFound);
     if (old.status() != PaymentStatus.PROCESSING) return;
-    requireTransition(old, PaymentStatus.SUCCEEDED);
-    PaymentAmounts amounts = new PaymentAmounts(0, old.amount(), old.amountRefunded());
-    PaymentIntent payment = copy(old, PaymentStatus.SUCCEEDED, amounts);
+    boolean approved = completion.answer().approved();
+    PaymentStatus next = approved ? PaymentStatus.SUCCEEDED : PaymentStatus.FAILED;
+    requireTransition(old, next);
+    PaymentAmounts amounts =
+        new PaymentAmounts(0, approved ? old.amount() : 0, old.amountRefunded());
+    PaymentIntent payment = copy(old, next, amounts);
     repository.update(completion.tenantId(), payment);
     repository.saveProviderReference(
-        completion.tenantId(), completion.paymentId(), completion.providerReference());
-    ledger.postCapture(completion.tenantId(), payment, payment.amount());
+        completion.tenantId(), completion.paymentId(), completion.answer().reference());
+    if (approved) ledger.postCapture(completion.tenantId(), payment, payment.amount());
     v2.dualWrite(completion.tenantId(), payment);
-    outbox.append(completion.tenantId(), payment, "payment_intent.succeeded");
+    outbox.append(completion.tenantId(), payment, "payment_intent." + next.wire());
   }
 
   private PaymentIntent newPayment(

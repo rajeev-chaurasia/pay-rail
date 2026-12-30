@@ -20,20 +20,24 @@ public class SimulatedProvider {
     this.failEvery = failEvery;
   }
 
-  public String authorize(String stableKey) {
+  public record Answer(String reference, boolean approved) {}
+
+  /** The first call decides the answer; every later call for the same key returns it unchanged. */
+  public Answer authorize(String stableKey, boolean declineCard) {
     String proposed = "prov_" + UUID.randomUUID().toString().replace("-", "");
     jdbc.update(
-        "insert into simulated_provider_operations(stable_key,provider_reference,status) values (?,?,'accepted') on conflict(stable_key) do nothing",
+        "insert into simulated_provider_operations(stable_key,provider_reference,status) values (?,?,?) on conflict(stable_key) do nothing",
         stableKey,
-        proposed);
-    String reference =
+        proposed,
+        declineCard ? "declined" : "accepted");
+    Answer answer =
         jdbc.queryForObject(
-            "select provider_reference from simulated_provider_operations where stable_key=?",
-            String.class,
+            "select provider_reference,status from simulated_provider_operations where stable_key=?",
+            (rs, row) -> new Answer(rs.getString(1), "accepted".equals(rs.getString(2))),
             stableKey);
     if (failEvery > 0 && calls.incrementAndGet() % failEvery == 0 && faulted.add(stableKey))
       throw new ProviderAmbiguousException("simulated response loss after provider acceptance");
-    return reference;
+    return answer;
   }
 
   public static class ProviderAmbiguousException extends RuntimeException {

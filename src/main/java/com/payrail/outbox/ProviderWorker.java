@@ -32,9 +32,14 @@ public class ProviderWorker {
             ? root.path("event_id").asText()
             : new String(eventHeader, java.nio.charset.StandardCharsets.UTF_8);
     String tenant = root.path("tenant_id").asText();
-    String intent = root.path("payment_intent").path("id").asText();
-    String reference = provider.authorize(tenant + ":" + intent);
+    JsonNode payment = root.path("payment_intent");
+    settle(eventId, tenant, payment.path("id").asText(), payment.path("metadata"));
+  }
+
+  void settle(String eventId, String tenant, String intent, JsonNode metadata) {
+    boolean declineCard = "declined".equals(metadata.path("test_card").asText());
+    var answer = provider.authorize(tenant + ":" + intent, declineCard);
     payments.completeProvider(
-        new ProviderCompletion("simulated-provider", eventId, tenant, intent, reference));
+        new ProviderCompletion("simulated-provider", eventId, tenant, intent, answer));
   }
 }

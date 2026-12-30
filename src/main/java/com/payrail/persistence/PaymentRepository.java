@@ -113,6 +113,23 @@ public class PaymentRepository {
             limit);
   }
 
+  public record Processing(String tenant, String id, JsonNode metadata) {}
+
+  public List<Processing> processingLongerThan(java.time.Duration age, int limit) {
+    return jdbc.query(
+        "select tenant_id,id,metadata from payment_intents where status='processing' and updated_at<=now()-make_interval(secs=>?) order by updated_at limit ?",
+        (rs, row) -> {
+          try {
+            return new Processing(
+                rs.getString(1), rs.getString(2), mapper.readTree(rs.getString(3)));
+          } catch (JsonProcessingException e) {
+            throw new SQLException(e);
+          }
+        },
+        age.toSeconds(),
+        limit);
+  }
+
   private PaymentIntent map(ResultSet rs, int n) throws SQLException {
     try {
       return new PaymentIntent(
