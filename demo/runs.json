@@ -1,0 +1,1683 @@
+{
+ "normal": {
+  "steps": [
+   {
+    "t": 0.2,
+    "kind": "request",
+    "name": "create",
+    "key": "create-fb2aabb0",
+    "ms": 11.7,
+    "status": 201,
+    "reply": "{\"id\":\"pi_myarz4caeeeca6eeef7e4476\",\"amount\":2500,\"amountCapturable\":0,\"amountReceived\":0,\"amountRefunded\":0,\"currency\":\"usd\",\"captureMethod\":\"automatic\",\"status\":\"requires_confirmation\",\"version\":1,\"metadata\":{},\"createdAt\":\"2026-12-30T23:37:39.514798626Z\",\"updatedAt\":\"2026-12-30T23:37:39.514798626Z\"}"
+   },
+   {
+    "t": 7.7,
+    "kind": "saved",
+    "event": "payment_intent.created"
+   },
+   {
+    "t": 11.9,
+    "kind": "request",
+    "name": "confirm",
+    "key": "confirm-dca8a65e",
+    "ms": 7.6,
+    "status": 202,
+    "reply": "{\"id\":\"pi_myarz4caeeeca6eeef7e4476\",\"amount\":2500,\"amountCapturable\":0,\"amountReceived\":0,\"amountRefunded\":0,\"currency\":\"usd\",\"captureMethod\":\"automatic\",\"status\":\"processing\",\"version\":2,\"metadata\":{},\"createdAt\":\"2026-12-30T23:37:39.514799Z\",\"updatedAt\":\"2026-12-30T23:37:39.522924667Z\"}"
+   },
+   {
+    "t": 15.7,
+    "kind": "saved",
+    "event": "provider.authorization.requested"
+   },
+   {
+    "t": 256.6,
+    "kind": "queued",
+    "event": "payment_intent.created",
+    "attempts": 1
+   },
+   {
+    "t": 521.9,
+    "kind": "queued",
+    "event": "provider.authorization.requested",
+    "attempts": 1
+   },
+   {
+    "t": 523.9,
+    "kind": "provider",
+    "answer": "accepted"
+   },
+   {
+    "t": 528.1,
+    "kind": "saved",
+    "event": "payment_intent.succeeded"
+   },
+   {
+    "t": 528.1,
+    "kind": "ledger",
+    "effect": "capture",
+    "entries": [
+     {
+      "account": "provider_clearing",
+      "debit": 2500,
+      "credit": 0
+     },
+     {
+      "account": "merchant_payable",
+      "debit": 0,
+      "credit": 2500
+     }
+    ]
+   },
+   {
+    "t": 788.5,
+    "kind": "queued",
+    "event": "payment_intent.succeeded",
+    "attempts": 1
+   }
+  ],
+  "result": {
+   "payments": 1,
+   "charged": 2500,
+   "refunded": 0,
+   "status": "succeeded"
+  }
+ },
+ "clicks": {
+  "steps": [
+   {
+    "t": 0.4,
+    "kind": "request",
+    "name": "create",
+    "key": "create-4c9224e2",
+    "ms": 32.5,
+    "status": 201,
+    "reply": "{\"id\":\"pi_myarz4yv9a2473bedffa40dc\",\"amount\":2500,\"amountCapturable\":0,\"amountReceived\":0,\"amountRefunded\":0,\"currency\":\"usd\",\"captureMethod\":\"automatic\",\"status\":\"requires_confirmation\",\"version\":1,\"metadata\":{},\"createdAt\":\"2026-12-30T23:37:40.327754959Z\",\"updatedAt\":\"2026-12-30T23:37:40.327754959Z\"}"
+   },
+   {
+    "t": 0.8,
+    "kind": "request",
+    "name": "create",
+    "key": "create-4c9224e2",
+    "ms": 27.9,
+    "status": 201,
+    "reply": "{\"id\":\"pi_myarz4yv9a2473bedffa40dc\",\"amount\":2500,\"amountCapturable\":0,\"amountReceived\":0,\"amountRefunded\":0,\"currency\":\"usd\",\"captureMethod\":\"automatic\",\"status\":\"requires_confirmation\",\"version\":1,\"metadata\":{},\"createdAt\":\"2026-12-30T23:37:40.327754959Z\",\"updatedAt\":\"2026-12-30T23:37:40.327754959Z\"}"
+   },
+   {
+    "t": 1.1,
+    "kind": "request",
+    "name": "create",
+    "key": "create-4c9224e2",
+    "ms": 25.9,
+    "status": 201,
+    "reply": "{\"id\":\"pi_myarz4yv9a2473bedffa40dc\",\"amount\":2500,\"amountCapturable\":0,\"amountReceived\":0,\"amountRefunded\":0,\"currency\":\"usd\",\"captureMethod\":\"automatic\",\"status\":\"requires_confirmation\",\"version\":1,\"metadata\":{},\"createdAt\":\"2026-12-30T23:37:40.327754959Z\",\"updatedAt\":\"2026-12-30T23:37:40.327754959Z\"}"
+   },
+   {
+    "t": 1.4,
+    "kind": "request",
+    "name": "create",
+    "key": "create-4c9224e2",
+    "ms": 28.5,
+    "status": 201,
+    "reply": "{\"id\":\"pi_myarz4yv9a2473bedffa40dc\",\"amount\":2500,\"amountCapturable\":0,\"amountReceived\":0,\"amountRefunded\":0,\"currency\":\"usd\",\"captureMethod\":\"automatic\",\"status\":\"requires_confirmation\",\"version\":1,\"metadata\":{},\"createdAt\":\"2026-12-30T23:37:40.327754959Z\",\"updatedAt\":\"2026-12-30T23:37:40.327754959Z\"}"
+   },
+   {
+    "t": 1.8,
+    "kind": "request",
+    "name": "create",
+    "key": "create-4c9224e2",
+    "ms": 34.2,
+    "status": 201,
+    "reply": "{\"id\":\"pi_myarz4yv9a2473bedffa40dc\",\"amount\":2500,\"amountCapturable\":0,\"amountReceived\":0,\"amountRefunded\":0,\"currency\":\"usd\",\"captureMethod\":\"automatic\",\"status\":\"requires_confirmation\",\"version\":1,\"metadata\":{},\"createdAt\":\"2026-12-30T23:37:40.327754959Z\",\"updatedAt\":\"2026-12-30T23:37:40.327754959Z\"}"
+   },
+   {
+    "t": 2.1,
+    "kind": "request",
+    "name": "create",
+    "key": "create-4c9224e2",
+    "ms": 33.7,
+    "status": 201,
+    "reply": "{\"id\":\"pi_myarz4yv9a2473bedffa40dc\",\"amount\":2500,\"amountCapturable\":0,\"amountReceived\":0,\"amountRefunded\":0,\"currency\":\"usd\",\"captureMethod\":\"automatic\",\"status\":\"requires_confirmation\",\"version\":1,\"metadata\":{},\"createdAt\":\"2026-12-30T23:37:40.327754959Z\",\"updatedAt\":\"2026-12-30T23:37:40.327754959Z\"}"
+   },
+   {
+    "t": 2.3,
+    "kind": "request",
+    "name": "create",
+    "key": "create-4c9224e2",
+    "ms": 23.1,
+    "status": 201,
+    "reply": "{\"id\":\"pi_myarz4yv9a2473bedffa40dc\",\"amount\":2500,\"amountCapturable\":0,\"amountReceived\":0,\"amountRefunded\":0,\"currency\":\"usd\",\"captureMethod\":\"automatic\",\"status\":\"requires_confirmation\",\"version\":1,\"metadata\":{},\"createdAt\":\"2026-12-30T23:37:40.327754959Z\",\"updatedAt\":\"2026-12-30T23:37:40.327754959Z\"}"
+   },
+   {
+    "t": 2.5,
+    "kind": "request",
+    "name": "create",
+    "key": "create-4c9224e2",
+    "ms": 25.1,
+    "status": 201,
+    "reply": "{\"id\":\"pi_myarz4yv9a2473bedffa40dc\",\"amount\":2500,\"amountCapturable\":0,\"amountReceived\":0,\"amountRefunded\":0,\"currency\":\"usd\",\"captureMethod\":\"automatic\",\"status\":\"requires_confirmation\",\"version\":1,\"metadata\":{},\"createdAt\":\"2026-12-30T23:37:40.327754959Z\",\"updatedAt\":\"2026-12-30T23:37:40.327754959Z\"}"
+   },
+   {
+    "t": 14.1,
+    "kind": "saved",
+    "event": "payment_intent.created"
+   },
+   {
+    "t": 25.4,
+    "kind": "request",
+    "name": "confirm",
+    "key": "pay-3c820e32",
+    "ms": 16.9,
+    "status": 202,
+    "reply": "{\"id\":\"pi_myarz4yv9a2473bedffa40dc\",\"amount\":2500,\"amountCapturable\":0,\"amountReceived\":0,\"amountRefunded\":0,\"currency\":\"usd\",\"captureMethod\":\"automatic\",\"status\":\"processing\",\"version\":2,\"metadata\":{},\"createdAt\":\"2026-12-30T23:37:40.327755Z\",\"updatedAt\":\"2026-12-30T23:37:40.350074418Z\"}"
+   },
+   {
+    "t": 27.0,
+    "kind": "request",
+    "name": "confirm",
+    "key": "pay-3c820e32",
+    "ms": 16.4,
+    "status": 202,
+    "reply": "{\"id\":\"pi_myarz4yv9a2473bedffa40dc\",\"amount\":2500,\"amountCapturable\":0,\"amountReceived\":0,\"amountRefunded\":0,\"currency\":\"usd\",\"captureMethod\":\"automatic\",\"status\":\"processing\",\"version\":2,\"metadata\":{},\"createdAt\":\"2026-12-30T23:37:40.327755Z\",\"updatedAt\":\"2026-12-30T23:37:40.350074418Z\"}"
+   },
+   {
+    "t": 27.6,
+    "kind": "request",
+    "name": "confirm",
+    "key": "pay-3c820e32",
+    "ms": 18.3,
+    "status": 202,
+    "reply": "{\"id\":\"pi_myarz4yv9a2473bedffa40dc\",\"amount\":2500,\"amountCapturable\":0,\"amountReceived\":0,\"amountRefunded\":0,\"currency\":\"usd\",\"captureMethod\":\"automatic\",\"status\":\"processing\",\"version\":2,\"metadata\":{},\"createdAt\":\"2026-12-30T23:37:40.327755Z\",\"updatedAt\":\"2026-12-30T23:37:40.350074418Z\"}"
+   },
+   {
+    "t": 28.7,
+    "kind": "request",
+    "name": "confirm",
+    "key": "pay-3c820e32",
+    "ms": 16.4,
+    "status": 202,
+    "reply": "{\"id\":\"pi_myarz4yv9a2473bedffa40dc\",\"amount\":2500,\"amountCapturable\":0,\"amountReceived\":0,\"amountRefunded\":0,\"currency\":\"usd\",\"captureMethod\":\"automatic\",\"status\":\"processing\",\"version\":2,\"metadata\":{},\"createdAt\":\"2026-12-30T23:37:40.327755Z\",\"updatedAt\":\"2026-12-30T23:37:40.350074418Z\"}"
+   },
+   {
+    "t": 30.0,
+    "kind": "request",
+    "name": "confirm",
+    "key": "pay-3c820e32",
+    "ms": 16.4,
+    "status": 202,
+    "reply": "{\"id\":\"pi_myarz4yv9a2473bedffa40dc\",\"amount\":2500,\"amountCapturable\":0,\"amountReceived\":0,\"amountRefunded\":0,\"currency\":\"usd\",\"captureMethod\":\"automatic\",\"status\":\"processing\",\"version\":2,\"metadata\":{},\"createdAt\":\"2026-12-30T23:37:40.327755Z\",\"updatedAt\":\"2026-12-30T23:37:40.350074418Z\"}"
+   },
+   {
+    "t": 32.9,
+    "kind": "request",
+    "name": "confirm",
+    "key": "pay-3c820e32",
+    "ms": 11.2,
+    "status": 202,
+    "reply": "{\"id\":\"pi_myarz4yv9a2473bedffa40dc\",\"amount\":2500,\"amountCapturable\":0,\"amountReceived\":0,\"amountRefunded\":0,\"currency\":\"usd\",\"captureMethod\":\"automatic\",\"status\":\"processing\",\"version\":2,\"metadata\":{},\"createdAt\":\"2026-12-30T23:37:40.327755Z\",\"updatedAt\":\"2026-12-30T23:37:40.350074418Z\"}"
+   },
+   {
+    "t": 33.5,
+    "kind": "saved",
+    "event": "provider.authorization.requested"
+   },
+   {
+    "t": 35.9,
+    "kind": "request",
+    "name": "confirm",
+    "key": "pay-3c820e32",
+    "ms": 7.1,
+    "status": 202,
+    "reply": "{\"id\":\"pi_myarz4yv9a2473bedffa40dc\",\"amount\":2500,\"amountCapturable\":0,\"amountReceived\":0,\"amountRefunded\":0,\"currency\":\"usd\",\"captureMethod\":\"automatic\",\"status\":\"processing\",\"version\":2,\"metadata\":{},\"createdAt\":\"2026-12-30T23:37:40.327755Z\",\"updatedAt\":\"2026-12-30T23:37:40.350074418Z\"}"
+   },
+   {
+    "t": 36.0,
+    "kind": "request",
+    "name": "confirm",
+    "key": "pay-3c820e32",
+    "ms": 9.6,
+    "status": 202,
+    "reply": "{\"id\":\"pi_myarz4yv9a2473bedffa40dc\",\"amount\":2500,\"amountCapturable\":0,\"amountReceived\":0,\"amountRefunded\":0,\"currency\":\"usd\",\"captureMethod\":\"automatic\",\"status\":\"processing\",\"version\":2,\"metadata\":{},\"createdAt\":\"2026-12-30T23:37:40.327755Z\",\"updatedAt\":\"2026-12-30T23:37:40.350074418Z\"}"
+   },
+   {
+    "t": 252.1,
+    "kind": "queued",
+    "event": "payment_intent.created",
+    "attempts": 1
+   },
+   {
+    "t": 519.5,
+    "kind": "queued",
+    "event": "provider.authorization.requested",
+    "attempts": 1
+   },
+   {
+    "t": 521.6,
+    "kind": "provider",
+    "answer": "accepted"
+   },
+   {
+    "t": 524.0,
+    "kind": "saved",
+    "event": "payment_intent.succeeded"
+   },
+   {
+    "t": 524.0,
+    "kind": "ledger",
+    "effect": "capture",
+    "entries": [
+     {
+      "account": "provider_clearing",
+      "debit": 2500,
+      "credit": 0
+     },
+     {
+      "account": "merchant_payable",
+      "debit": 0,
+      "credit": 2500
+     }
+    ]
+   },
+   {
+    "t": 786.8,
+    "kind": "queued",
+    "event": "payment_intent.succeeded",
+    "attempts": 1
+   }
+  ],
+  "result": {
+   "payments": 1,
+   "charged": 2500,
+   "refunded": 0,
+   "status": "succeeded"
+  }
+ },
+ "clicks_without_key": {
+  "steps": [
+   {
+    "t": 0.3,
+    "kind": "request",
+    "name": "create",
+    "key": "create-c2ca0dcf",
+    "ms": 18.2,
+    "status": 201,
+    "reply": "{\"id\":\"pi_myarz5ky10252a0e6628402d\",\"amount\":2500,\"amountCapturable\":0,\"amountReceived\":0,\"amountRefunded\":0,\"currency\":\"usd\",\"captureMethod\":\"automatic\",\"status\":\"requires_confirmation\",\"version\":1,\"metadata\":{},\"createdAt\":\"2026-12-30T23:37:41.122177668Z\",\"updatedAt\":\"2026-12-30T23:37:41.122177668Z\"}"
+   },
+   {
+    "t": 0.5,
+    "kind": "request",
+    "name": "create",
+    "key": "create-a49ea7b2",
+    "ms": 16.4,
+    "status": 201,
+    "reply": "{\"id\":\"pi_myarz5kxa6a77dd2c8cc496a\",\"amount\":2500,\"amountCapturable\":0,\"amountReceived\":0,\"amountRefunded\":0,\"currency\":\"usd\",\"captureMethod\":\"automatic\",\"status\":\"requires_confirmation\",\"version\":1,\"metadata\":{},\"createdAt\":\"2026-12-30T23:37:41.121278418Z\",\"updatedAt\":\"2026-12-30T23:37:41.121278418Z\"}"
+   },
+   {
+    "t": 0.7,
+    "kind": "request",
+    "name": "create",
+    "key": "create-4d97d71f",
+    "ms": 15.6,
+    "status": 201,
+    "reply": "{\"id\":\"pi_myarz5kx2cffde3b4dab43eb\",\"amount\":2500,\"amountCapturable\":0,\"amountReceived\":0,\"amountRefunded\":0,\"currency\":\"usd\",\"captureMethod\":\"automatic\",\"status\":\"requires_confirmation\",\"version\":1,\"metadata\":{},\"createdAt\":\"2026-12-30T23:37:41.121191668Z\",\"updatedAt\":\"2026-12-30T23:37:41.121191668Z\"}"
+   },
+   {
+    "t": 0.9,
+    "kind": "request",
+    "name": "create",
+    "key": "create-9f0d0a26",
+    "ms": 15.4,
+    "status": 201,
+    "reply": "{\"id\":\"pi_myarz5kx8fa6b9a2fc89437d\",\"amount\":2500,\"amountCapturable\":0,\"amountReceived\":0,\"amountRefunded\":0,\"currency\":\"usd\",\"captureMethod\":\"automatic\",\"status\":\"requires_confirmation\",\"version\":1,\"metadata\":{},\"createdAt\":\"2026-12-30T23:37:41.121271210Z\",\"updatedAt\":\"2026-12-30T23:37:41.121271210Z\"}"
+   },
+   {
+    "t": 1.0,
+    "kind": "request",
+    "name": "create",
+    "key": "create-416d0bbd",
+    "ms": 20.7,
+    "status": 201,
+    "reply": "{\"id\":\"pi_myarz5ky3b92f6a2c4924aac\",\"amount\":2500,\"amountCapturable\":0,\"amountReceived\":0,\"amountRefunded\":0,\"currency\":\"usd\",\"captureMethod\":\"automatic\",\"status\":\"requires_confirmation\",\"version\":1,\"metadata\":{},\"createdAt\":\"2026-12-30T23:37:41.122934418Z\",\"updatedAt\":\"2026-12-30T23:37:41.122934418Z\"}"
+   },
+   {
+    "t": 1.3,
+    "kind": "request",
+    "name": "create",
+    "key": "create-0ebcb11d",
+    "ms": 18.2,
+    "status": 201,
+    "reply": "{\"id\":\"pi_myarz5kyaa07c3aa5996402f\",\"amount\":2500,\"amountCapturable\":0,\"amountReceived\":0,\"amountRefunded\":0,\"currency\":\"usd\",\"captureMethod\":\"automatic\",\"status\":\"requires_confirmation\",\"version\":1,\"metadata\":{},\"createdAt\":\"2026-12-30T23:37:41.122811168Z\",\"updatedAt\":\"2026-12-30T23:37:41.122811168Z\"}"
+   },
+   {
+    "t": 1.8,
+    "kind": "request",
+    "name": "create",
+    "key": "create-eab3b982",
+    "ms": 17.0,
+    "status": 201,
+    "reply": "{\"id\":\"pi_myarz5kya8ba0b2dc945430d\",\"amount\":2500,\"amountCapturable\":0,\"amountReceived\":0,\"amountRefunded\":0,\"currency\":\"usd\",\"captureMethod\":\"automatic\",\"status\":\"requires_confirmation\",\"version\":1,\"metadata\":{},\"createdAt\":\"2026-12-30T23:37:41.122177668Z\",\"updatedAt\":\"2026-12-30T23:37:41.122177668Z\"}"
+   },
+   {
+    "t": 1.9,
+    "kind": "request",
+    "name": "create",
+    "key": "create-50f342eb",
+    "ms": 17.1,
+    "status": 201,
+    "reply": "{\"id\":\"pi_myarz5ky16c2886ed3444bb4\",\"amount\":2500,\"amountCapturable\":0,\"amountReceived\":0,\"amountRefunded\":0,\"currency\":\"usd\",\"captureMethod\":\"automatic\",\"status\":\"requires_confirmation\",\"version\":1,\"metadata\":{},\"createdAt\":\"2026-12-30T23:37:41.122928751Z\",\"updatedAt\":\"2026-12-30T23:37:41.122928751Z\"}"
+   },
+   {
+    "t": 9.1,
+    "kind": "saved",
+    "event": "payment_intent.created"
+   },
+   {
+    "t": 9.3,
+    "kind": "saved",
+    "event": "payment_intent.created"
+   },
+   {
+    "t": 9.3,
+    "kind": "saved",
+    "event": "payment_intent.created"
+   },
+   {
+    "t": 9.3,
+    "kind": "saved",
+    "event": "payment_intent.created"
+   },
+   {
+    "t": 9.3,
+    "kind": "saved",
+    "event": "payment_intent.created"
+   },
+   {
+    "t": 9.8,
+    "kind": "saved",
+    "event": "payment_intent.created"
+   },
+   {
+    "t": 10.6,
+    "kind": "saved",
+    "event": "payment_intent.created"
+   },
+   {
+    "t": 10.9,
+    "kind": "saved",
+    "event": "payment_intent.created"
+   },
+   {
+    "t": 16.4,
+    "kind": "request",
+    "name": "confirm",
+    "key": "confirm-689c443e",
+    "ms": 21.7,
+    "status": 202,
+    "reply": "{\"id\":\"pi_myarz5kx2cffde3b4dab43eb\",\"amount\":2500,\"amountCapturable\":0,\"amountReceived\":0,\"amountRefunded\":0,\"currency\":\"usd\",\"captureMethod\":\"automatic\",\"status\":\"processing\",\"version\":2,\"metadata\":{},\"createdAt\":\"2026-12-30T23:37:41.121192Z\",\"updatedAt\":\"2026-12-30T23:37:41.138020793Z\"}"
+   },
+   {
+    "t": 16.6,
+    "kind": "request",
+    "name": "confirm",
+    "key": "confirm-6340a9cd",
+    "ms": 21.0,
+    "status": 202,
+    "reply": "{\"id\":\"pi_myarz5kx8fa6b9a2fc89437d\",\"amount\":2500,\"amountCapturable\":0,\"amountReceived\":0,\"amountRefunded\":0,\"currency\":\"usd\",\"captureMethod\":\"automatic\",\"status\":\"processing\",\"version\":2,\"metadata\":{},\"createdAt\":\"2026-12-30T23:37:41.121271Z\",\"updatedAt\":\"2026-12-30T23:37:41.135699626Z\"}"
+   },
+   {
+    "t": 17.0,
+    "kind": "request",
+    "name": "confirm",
+    "key": "confirm-a19fa64e",
+    "ms": 21.4,
+    "status": 202,
+    "reply": "{\"id\":\"pi_myarz5kxa6a77dd2c8cc496a\",\"amount\":2500,\"amountCapturable\":0,\"amountReceived\":0,\"amountRefunded\":0,\"currency\":\"usd\",\"captureMethod\":\"automatic\",\"status\":\"processing\",\"version\":2,\"metadata\":{},\"createdAt\":\"2026-12-30T23:37:41.121278Z\",\"updatedAt\":\"2026-12-30T23:37:41.136593001Z\"}"
+   },
+   {
+    "t": 18.5,
+    "kind": "request",
+    "name": "confirm",
+    "key": "confirm-f7675a23",
+    "ms": 19.9,
+    "status": 202,
+    "reply": "{\"id\":\"pi_myarz5ky10252a0e6628402d\",\"amount\":2500,\"amountCapturable\":0,\"amountReceived\":0,\"amountRefunded\":0,\"currency\":\"usd\",\"captureMethod\":\"automatic\",\"status\":\"processing\",\"version\":2,\"metadata\":{},\"createdAt\":\"2026-12-30T23:37:41.122178Z\",\"updatedAt\":\"2026-12-30T23:37:41.136905585Z\"}"
+   },
+   {
+    "t": 18.9,
+    "kind": "request",
+    "name": "confirm",
+    "key": "confirm-2d546360",
+    "ms": 19.3,
+    "status": 202,
+    "reply": "{\"id\":\"pi_myarz5kya8ba0b2dc945430d\",\"amount\":2500,\"amountCapturable\":0,\"amountReceived\":0,\"amountRefunded\":0,\"currency\":\"usd\",\"captureMethod\":\"automatic\",\"status\":\"processing\",\"version\":2,\"metadata\":{},\"createdAt\":\"2026-12-30T23:37:41.122178Z\",\"updatedAt\":\"2026-12-30T23:37:41.139273210Z\"}"
+   },
+   {
+    "t": 19.1,
+    "kind": "request",
+    "name": "confirm",
+    "key": "confirm-4ca09342",
+    "ms": 19.3,
+    "status": 202,
+    "reply": "{\"id\":\"pi_myarz5ky16c2886ed3444bb4\",\"amount\":2500,\"amountCapturable\":0,\"amountReceived\":0,\"amountRefunded\":0,\"currency\":\"usd\",\"captureMethod\":\"automatic\",\"status\":\"processing\",\"version\":2,\"metadata\":{},\"createdAt\":\"2026-12-30T23:37:41.122929Z\",\"updatedAt\":\"2026-12-30T23:37:41.136215293Z\"}"
+   },
+   {
+    "t": 19.5,
+    "kind": "request",
+    "name": "confirm",
+    "key": "confirm-ec67c280",
+    "ms": 18.8,
+    "status": 202,
+    "reply": "{\"id\":\"pi_myarz5kyaa07c3aa5996402f\",\"amount\":2500,\"amountCapturable\":0,\"amountReceived\":0,\"amountRefunded\":0,\"currency\":\"usd\",\"captureMethod\":\"automatic\",\"status\":\"processing\",\"version\":2,\"metadata\":{},\"createdAt\":\"2026-12-30T23:37:41.122811Z\",\"updatedAt\":\"2026-12-30T23:37:41.139305751Z\"}"
+   },
+   {
+    "t": 21.7,
+    "kind": "request",
+    "name": "confirm",
+    "key": "confirm-b22d290a",
+    "ms": 16.7,
+    "status": 202,
+    "reply": "{\"id\":\"pi_myarz5ky3b92f6a2c4924aac\",\"amount\":2500,\"amountCapturable\":0,\"amountReceived\":0,\"amountRefunded\":0,\"currency\":\"usd\",\"captureMethod\":\"automatic\",\"status\":\"processing\",\"version\":2,\"metadata\":{},\"createdAt\":\"2026-12-30T23:37:41.122934Z\",\"updatedAt\":\"2026-12-30T23:37:41.141588835Z\"}"
+   },
+   {
+    "t": 22.6,
+    "kind": "saved",
+    "event": "provider.authorization.requested"
+   },
+   {
+    "t": 22.8,
+    "kind": "saved",
+    "event": "provider.authorization.requested"
+   },
+   {
+    "t": 23.2,
+    "kind": "saved",
+    "event": "provider.authorization.requested"
+   },
+   {
+    "t": 24.6,
+    "kind": "saved",
+    "event": "provider.authorization.requested"
+   },
+   {
+    "t": 24.6,
+    "kind": "saved",
+    "event": "provider.authorization.requested"
+   },
+   {
+    "t": 24.6,
+    "kind": "saved",
+    "event": "provider.authorization.requested"
+   },
+   {
+    "t": 25.4,
+    "kind": "saved",
+    "event": "provider.authorization.requested"
+   },
+   {
+    "t": 29.8,
+    "kind": "saved",
+    "event": "provider.authorization.requested"
+   },
+   {
+    "t": 260.5,
+    "kind": "queued",
+    "event": "payment_intent.created",
+    "attempts": 1
+   },
+   {
+    "t": 262.5,
+    "kind": "queued",
+    "event": "payment_intent.created",
+    "attempts": 1
+   },
+   {
+    "t": 269.3,
+    "kind": "queued",
+    "event": "payment_intent.created",
+    "attempts": 1
+   },
+   {
+    "t": 272.0,
+    "kind": "queued",
+    "event": "payment_intent.created",
+    "attempts": 1
+   },
+   {
+    "t": 273.8,
+    "kind": "queued",
+    "event": "payment_intent.created",
+    "attempts": 1
+   },
+   {
+    "t": 278.1,
+    "kind": "queued",
+    "event": "payment_intent.created",
+    "attempts": 1
+   },
+   {
+    "t": 279.6,
+    "kind": "queued",
+    "event": "payment_intent.created",
+    "attempts": 1
+   },
+   {
+    "t": 281.2,
+    "kind": "queued",
+    "event": "payment_intent.created",
+    "attempts": 1
+   },
+   {
+    "t": 549.2,
+    "kind": "queued",
+    "event": "provider.authorization.requested",
+    "attempts": 1
+   },
+   {
+    "t": 551.9,
+    "kind": "queued",
+    "event": "provider.authorization.requested",
+    "attempts": 1
+   },
+   {
+    "t": 553.8,
+    "kind": "provider",
+    "answer": "accepted"
+   },
+   {
+    "t": 555.4,
+    "kind": "queued",
+    "event": "provider.authorization.requested",
+    "attempts": 1
+   },
+   {
+    "t": 556.5,
+    "kind": "queued",
+    "event": "provider.authorization.requested",
+    "attempts": 1
+   },
+   {
+    "t": 557.4,
+    "kind": "saved",
+    "event": "payment_intent.succeeded"
+   },
+   {
+    "t": 557.4,
+    "kind": "ledger",
+    "effect": "capture",
+    "entries": [
+     {
+      "account": "provider_clearing",
+      "debit": 2500,
+      "credit": 0
+     },
+     {
+      "account": "merchant_payable",
+      "debit": 0,
+      "credit": 2500
+     }
+    ]
+   },
+   {
+    "t": 557.6,
+    "kind": "queued",
+    "event": "provider.authorization.requested",
+    "attempts": 1
+   },
+   {
+    "t": 558.3,
+    "kind": "queued",
+    "event": "provider.authorization.requested",
+    "attempts": 1
+   },
+   {
+    "t": 559.1,
+    "kind": "queued",
+    "event": "provider.authorization.requested",
+    "attempts": 1
+   },
+   {
+    "t": 559.8,
+    "kind": "queued",
+    "event": "provider.authorization.requested",
+    "attempts": 1
+   },
+   {
+    "t": 565.6,
+    "kind": "provider",
+    "answer": "accepted"
+   },
+   {
+    "t": 566.6,
+    "kind": "saved",
+    "event": "payment_intent.succeeded"
+   },
+   {
+    "t": 566.6,
+    "kind": "ledger",
+    "effect": "capture",
+    "entries": [
+     {
+      "account": "provider_clearing",
+      "debit": 2500,
+      "credit": 0
+     },
+     {
+      "account": "merchant_payable",
+      "debit": 0,
+      "credit": 2500
+     }
+    ]
+   },
+   {
+    "t": 572.1,
+    "kind": "provider",
+    "answer": "accepted"
+   },
+   {
+    "t": 572.7,
+    "kind": "saved",
+    "event": "payment_intent.succeeded"
+   },
+   {
+    "t": 572.7,
+    "kind": "ledger",
+    "effect": "capture",
+    "entries": [
+     {
+      "account": "provider_clearing",
+      "debit": 2500,
+      "credit": 0
+     },
+     {
+      "account": "merchant_payable",
+      "debit": 0,
+      "credit": 2500
+     }
+    ]
+   },
+   {
+    "t": 577.0,
+    "kind": "provider",
+    "answer": "accepted"
+   },
+   {
+    "t": 577.8,
+    "kind": "saved",
+    "event": "payment_intent.succeeded"
+   },
+   {
+    "t": 577.8,
+    "kind": "ledger",
+    "effect": "capture",
+    "entries": [
+     {
+      "account": "provider_clearing",
+      "debit": 2500,
+      "credit": 0
+     },
+     {
+      "account": "merchant_payable",
+      "debit": 0,
+      "credit": 2500
+     }
+    ]
+   },
+   {
+    "t": 581.0,
+    "kind": "provider",
+    "answer": "accepted"
+   },
+   {
+    "t": 581.8,
+    "kind": "saved",
+    "event": "payment_intent.succeeded"
+   },
+   {
+    "t": 581.8,
+    "kind": "ledger",
+    "effect": "capture",
+    "entries": [
+     {
+      "account": "provider_clearing",
+      "debit": 2500,
+      "credit": 0
+     },
+     {
+      "account": "merchant_payable",
+      "debit": 0,
+      "credit": 2500
+     }
+    ]
+   },
+   {
+    "t": 584.4,
+    "kind": "provider",
+    "answer": "accepted"
+   },
+   {
+    "t": 584.8,
+    "kind": "saved",
+    "event": "payment_intent.succeeded"
+   },
+   {
+    "t": 584.8,
+    "kind": "ledger",
+    "effect": "capture",
+    "entries": [
+     {
+      "account": "provider_clearing",
+      "debit": 2500,
+      "credit": 0
+     },
+     {
+      "account": "merchant_payable",
+      "debit": 0,
+      "credit": 2500
+     }
+    ]
+   },
+   {
+    "t": 587.3,
+    "kind": "provider",
+    "answer": "accepted"
+   },
+   {
+    "t": 587.8,
+    "kind": "saved",
+    "event": "payment_intent.succeeded"
+   },
+   {
+    "t": 587.8,
+    "kind": "ledger",
+    "effect": "capture",
+    "entries": [
+     {
+      "account": "provider_clearing",
+      "debit": 2500,
+      "credit": 0
+     },
+     {
+      "account": "merchant_payable",
+      "debit": 0,
+      "credit": 2500
+     }
+    ]
+   },
+   {
+    "t": 590.7,
+    "kind": "provider",
+    "answer": "accepted"
+   },
+   {
+    "t": 591.1,
+    "kind": "saved",
+    "event": "payment_intent.succeeded"
+   },
+   {
+    "t": 591.1,
+    "kind": "ledger",
+    "effect": "capture",
+    "entries": [
+     {
+      "account": "provider_clearing",
+      "debit": 2500,
+      "credit": 0
+     },
+     {
+      "account": "merchant_payable",
+      "debit": 0,
+      "credit": 2500
+     }
+    ]
+   },
+   {
+    "t": 830.4,
+    "kind": "queued",
+    "event": "payment_intent.succeeded",
+    "attempts": 1
+   },
+   {
+    "t": 838.5,
+    "kind": "queued",
+    "event": "payment_intent.succeeded",
+    "attempts": 1
+   },
+   {
+    "t": 839.5,
+    "kind": "queued",
+    "event": "payment_intent.succeeded",
+    "attempts": 1
+   },
+   {
+    "t": 840.2,
+    "kind": "queued",
+    "event": "payment_intent.succeeded",
+    "attempts": 1
+   },
+   {
+    "t": 840.6,
+    "kind": "queued",
+    "event": "payment_intent.succeeded",
+    "attempts": 1
+   },
+   {
+    "t": 841.0,
+    "kind": "queued",
+    "event": "payment_intent.succeeded",
+    "attempts": 1
+   },
+   {
+    "t": 841.4,
+    "kind": "queued",
+    "event": "payment_intent.succeeded",
+    "attempts": 1
+   },
+   {
+    "t": 841.7,
+    "kind": "queued",
+    "event": "payment_intent.succeeded",
+    "attempts": 1
+   }
+  ],
+  "result": {
+   "payments": 8,
+   "charged": 20000,
+   "refunded": 0,
+   "status": "succeeded"
+  }
+ },
+ "lost_reply": {
+  "steps": [
+   {
+    "t": 0.0,
+    "kind": "request",
+    "name": "create",
+    "key": "create-87d557b2",
+    "ms": 9.4,
+    "status": 201,
+    "reply": "{\"id\":\"pi_myarz68l1b56408f94ab4dd4\",\"amount\":2500,\"amountCapturable\":0,\"amountReceived\":0,\"amountRefunded\":0,\"currency\":\"usd\",\"captureMethod\":\"automatic\",\"status\":\"requires_confirmation\",\"version\":1,\"metadata\":{},\"createdAt\":\"2026-12-30T23:37:41.973131960Z\",\"updatedAt\":\"2026-12-30T23:37:41.973131960Z\"}"
+   },
+   {
+    "t": 5.4,
+    "kind": "saved",
+    "event": "payment_intent.created"
+   },
+   {
+    "t": 9.5,
+    "kind": "request",
+    "name": "confirm",
+    "key": "pay-7e7fef7f",
+    "lost": true
+   },
+   {
+    "t": 14.1,
+    "kind": "saved",
+    "event": "provider.authorization.requested"
+   },
+   {
+    "t": 249.5,
+    "kind": "queued",
+    "event": "payment_intent.created",
+    "attempts": 1
+   },
+   {
+    "t": 518.1,
+    "kind": "queued",
+    "event": "provider.authorization.requested",
+    "attempts": 1
+   },
+   {
+    "t": 521.7,
+    "kind": "provider",
+    "answer": "accepted"
+   },
+   {
+    "t": 523.4,
+    "kind": "saved",
+    "event": "payment_intent.succeeded"
+   },
+   {
+    "t": 523.4,
+    "kind": "ledger",
+    "effect": "capture",
+    "entries": [
+     {
+      "account": "provider_clearing",
+      "debit": 2500,
+      "credit": 0
+     },
+     {
+      "account": "merchant_payable",
+      "debit": 0,
+      "credit": 2500
+     }
+    ]
+   },
+   {
+    "t": 789.4,
+    "kind": "queued",
+    "event": "payment_intent.succeeded",
+    "attempts": 1
+   },
+   {
+    "t": 1026.0,
+    "kind": "request",
+    "name": "confirm",
+    "key": "pay-7e7fef7f",
+    "ms": 13.4,
+    "status": 202,
+    "reply": "{\"id\":\"pi_myarz68l1b56408f94ab4dd4\",\"amount\":2500,\"amountCapturable\":0,\"amountReceived\":0,\"amountRefunded\":0,\"currency\":\"usd\",\"captureMethod\":\"automatic\",\"status\":\"processing\",\"version\":2,\"metadata\":{},\"createdAt\":\"2026-12-30T23:37:41.973132Z\",\"updatedAt\":\"2026-12-30T23:37:41.982269543Z\"}"
+   }
+  ],
+  "result": {
+   "payments": 1,
+   "charged": 2500,
+   "refunded": 0,
+   "status": "succeeded"
+  }
+ },
+ "lost_reply_without_key": {
+  "steps": [
+   {
+    "t": 0.1,
+    "kind": "request",
+    "name": "create",
+    "key": "create-032c0251",
+    "ms": 11.9,
+    "status": 201,
+    "reply": "{\"id\":\"pi_myarz71r4d48ebb0c55443e5\",\"amount\":2500,\"amountCapturable\":0,\"amountReceived\":0,\"amountRefunded\":0,\"currency\":\"usd\",\"captureMethod\":\"automatic\",\"status\":\"requires_confirmation\",\"version\":1,\"metadata\":{},\"createdAt\":\"2026-12-30T23:37:43.023077919Z\",\"updatedAt\":\"2026-12-30T23:37:43.023077919Z\"}"
+   },
+   {
+    "t": 7.0,
+    "kind": "saved",
+    "event": "payment_intent.created"
+   },
+   {
+    "t": 12.0,
+    "kind": "request",
+    "name": "confirm",
+    "key": "confirm-2f28b898",
+    "lost": true
+   },
+   {
+    "t": 16.4,
+    "kind": "saved",
+    "event": "provider.authorization.requested"
+   },
+   {
+    "t": 256.1,
+    "kind": "queued",
+    "event": "payment_intent.created",
+    "attempts": 1
+   },
+   {
+    "t": 521.3,
+    "kind": "queued",
+    "event": "provider.authorization.requested",
+    "attempts": 1
+   },
+   {
+    "t": 522.4,
+    "kind": "provider",
+    "answer": "accepted"
+   },
+   {
+    "t": 523.6,
+    "kind": "saved",
+    "event": "payment_intent.succeeded"
+   },
+   {
+    "t": 523.6,
+    "kind": "ledger",
+    "effect": "capture",
+    "entries": [
+     {
+      "account": "provider_clearing",
+      "debit": 2500,
+      "credit": 0
+     },
+     {
+      "account": "merchant_payable",
+      "debit": 0,
+      "credit": 2500
+     }
+    ]
+   },
+   {
+    "t": 784.8,
+    "kind": "queued",
+    "event": "payment_intent.succeeded",
+    "attempts": 1
+   },
+   {
+    "t": 1030.7,
+    "kind": "request",
+    "name": "create",
+    "key": "create-1c9383a7",
+    "ms": 27.2,
+    "status": 201,
+    "reply": "{\"id\":\"pi_myarz7us006df49343e64257\",\"amount\":2500,\"amountCapturable\":0,\"amountReceived\":0,\"amountRefunded\":0,\"currency\":\"usd\",\"captureMethod\":\"automatic\",\"status\":\"requires_confirmation\",\"version\":1,\"metadata\":{},\"createdAt\":\"2026-12-30T23:37:44.068425711Z\",\"updatedAt\":\"2026-12-30T23:37:44.068425711Z\"}"
+   },
+   {
+    "t": 1052.5,
+    "kind": "saved",
+    "event": "payment_intent.created"
+   },
+   {
+    "t": 1057.9,
+    "kind": "request",
+    "name": "confirm",
+    "key": "confirm-70062faf",
+    "ms": 9.3,
+    "status": 202,
+    "reply": "{\"id\":\"pi_myarz7us006df49343e64257\",\"amount\":2500,\"amountCapturable\":0,\"amountReceived\":0,\"amountRefunded\":0,\"currency\":\"usd\",\"captureMethod\":\"automatic\",\"status\":\"processing\",\"version\":2,\"metadata\":{},\"createdAt\":\"2026-12-30T23:37:44.068426Z\",\"updatedAt\":\"2026-12-30T23:37:44.078799919Z\"}"
+   },
+   {
+    "t": 1062.4,
+    "kind": "saved",
+    "event": "provider.authorization.requested"
+   },
+   {
+    "t": 1313.7,
+    "kind": "queued",
+    "event": "payment_intent.created",
+    "attempts": 1
+   },
+   {
+    "t": 1584.0,
+    "kind": "queued",
+    "event": "provider.authorization.requested",
+    "attempts": 1
+   },
+   {
+    "t": 1587.5,
+    "kind": "provider",
+    "answer": "accepted"
+   },
+   {
+    "t": 1589.5,
+    "kind": "saved",
+    "event": "payment_intent.succeeded"
+   },
+   {
+    "t": 1589.5,
+    "kind": "ledger",
+    "effect": "capture",
+    "entries": [
+     {
+      "account": "provider_clearing",
+      "debit": 2500,
+      "credit": 0
+     },
+     {
+      "account": "merchant_payable",
+      "debit": 0,
+      "credit": 2500
+     }
+    ]
+   },
+   {
+    "t": 1851.8,
+    "kind": "queued",
+    "event": "payment_intent.succeeded",
+    "attempts": 1
+   }
+  ],
+  "result": {
+   "payments": 2,
+   "charged": 5000,
+   "refunded": 0,
+   "status": "succeeded"
+  }
+ },
+ "declined": {
+  "steps": [
+   {
+    "t": 0.1,
+    "kind": "request",
+    "name": "create",
+    "key": "create-49a498ee",
+    "ms": 12.5,
+    "status": 201,
+    "reply": "{\"id\":\"pi_myarz8hk7a185095738b4b62\",\"amount\":2500,\"amountCapturable\":0,\"amountReceived\":0,\"amountRefunded\":0,\"currency\":\"usd\",\"captureMethod\":\"automatic\",\"status\":\"requires_confirmation\",\"version\":1,\"metadata\":{\"test_card\":\"declined\"},\"createdAt\":\"2026-12-30T23:37:44.888873420Z\",\"updatedAt\":\"2026-12-30T23:37:44.888873420Z\"}"
+   },
+   {
+    "t": 7.9,
+    "kind": "saved",
+    "event": "payment_intent.created"
+   },
+   {
+    "t": 12.6,
+    "kind": "request",
+    "name": "confirm",
+    "key": "confirm-a8d701b6",
+    "ms": 11.2,
+    "status": 202,
+    "reply": "{\"id\":\"pi_myarz8hk7a185095738b4b62\",\"amount\":2500,\"amountCapturable\":0,\"amountReceived\":0,\"amountRefunded\":0,\"currency\":\"usd\",\"captureMethod\":\"automatic\",\"status\":\"processing\",\"version\":2,\"metadata\":{\"test_card\":\"declined\"},\"createdAt\":\"2026-12-30T23:37:44.888873Z\",\"updatedAt\":\"2026-12-30T23:37:44.899487920Z\"}"
+   },
+   {
+    "t": 17.6,
+    "kind": "saved",
+    "event": "provider.authorization.requested"
+   },
+   {
+    "t": 263.1,
+    "kind": "queued",
+    "event": "payment_intent.created",
+    "attempts": 1
+   },
+   {
+    "t": 530.8,
+    "kind": "queued",
+    "event": "provider.authorization.requested",
+    "attempts": 1
+   },
+   {
+    "t": 533.9,
+    "kind": "provider",
+    "answer": "declined"
+   },
+   {
+    "t": 535.8,
+    "kind": "saved",
+    "event": "payment_intent.failed"
+   },
+   {
+    "t": 797.7,
+    "kind": "queued",
+    "event": "payment_intent.failed",
+    "attempts": 1
+   }
+  ],
+  "result": {
+   "payments": 1,
+   "charged": 0,
+   "refunded": 0,
+   "status": "failed"
+  }
+ },
+ "two_refunds": {
+  "steps": [
+   {
+    "t": 0.1,
+    "kind": "request",
+    "name": "create",
+    "key": "create-1bc30462",
+    "ms": 13.4,
+    "status": 201,
+    "reply": "{\"id\":\"pi_myarz9402047be91c78b4aa8\",\"amount\":2500,\"amountCapturable\":0,\"amountReceived\":0,\"amountRefunded\":0,\"currency\":\"usd\",\"captureMethod\":\"automatic\",\"status\":\"requires_confirmation\",\"version\":1,\"metadata\":{},\"createdAt\":\"2026-12-30T23:37:45.696750212Z\",\"updatedAt\":\"2026-12-30T23:37:45.696750212Z\"}"
+   },
+   {
+    "t": 7.7,
+    "kind": "saved",
+    "event": "payment_intent.created"
+   },
+   {
+    "t": 13.5,
+    "kind": "request",
+    "name": "confirm",
+    "key": "confirm-c5f22e6b",
+    "ms": 11.3,
+    "status": 202,
+    "reply": "{\"id\":\"pi_myarz9402047be91c78b4aa8\",\"amount\":2500,\"amountCapturable\":0,\"amountReceived\":0,\"amountRefunded\":0,\"currency\":\"usd\",\"captureMethod\":\"automatic\",\"status\":\"processing\",\"version\":2,\"metadata\":{},\"createdAt\":\"2026-12-30T23:37:45.696750Z\",\"updatedAt\":\"2026-12-30T23:37:45.709636254Z\"}"
+   },
+   {
+    "t": 20.4,
+    "kind": "saved",
+    "event": "provider.authorization.requested"
+   },
+   {
+    "t": 256.1,
+    "kind": "queued",
+    "event": "payment_intent.created",
+    "attempts": 1
+   },
+   {
+    "t": 522.7,
+    "kind": "queued",
+    "event": "provider.authorization.requested",
+    "attempts": 1
+   },
+   {
+    "t": 524.4,
+    "kind": "provider",
+    "answer": "accepted"
+   },
+   {
+    "t": 526.0,
+    "kind": "saved",
+    "event": "payment_intent.succeeded"
+   },
+   {
+    "t": 526.0,
+    "kind": "ledger",
+    "effect": "capture",
+    "entries": [
+     {
+      "account": "provider_clearing",
+      "debit": 2500,
+      "credit": 0
+     },
+     {
+      "account": "merchant_payable",
+      "debit": 0,
+      "credit": 2500
+     }
+    ]
+   },
+   {
+    "t": 792.6,
+    "kind": "queued",
+    "event": "payment_intent.succeeded",
+    "attempts": 1
+   },
+   {
+    "t": 1041.3,
+    "kind": "request",
+    "name": "refund",
+    "key": "refund-675ffe2e",
+    "ms": 29.2,
+    "status": 200,
+    "reply": "{\"id\":\"re_0c346566665b4684b47349fab9524cde\",\"paymentIntentId\":\"pi_myarz9402047be91c78b4aa8\",\"amount\":2000,\"status\":\"succeeded\",\"createdAt\":\"2026-12-30T23:37:46.753745379Z\"}"
+   },
+   {
+    "t": 1041.8,
+    "kind": "request",
+    "name": "refund",
+    "key": "refund-0682b9cb",
+    "ms": 35.9,
+    "status": 400,
+    "reply": "{\"timestamp\":\"2026-12-30T23:37:46.761960671Z\",\"error\":{\"code\":\"invalid_refund_amount\",\"message\":\"refund exceeds refundable amount\"}}"
+   },
+   {
+    "t": 1059.1,
+    "kind": "saved",
+    "event": "payment_intent.partially_refunded"
+   },
+   {
+    "t": 1059.1,
+    "kind": "ledger",
+    "effect": "refund",
+    "entries": [
+     {
+      "account": "merchant_payable",
+      "debit": 2000,
+      "credit": 0
+     },
+     {
+      "account": "provider_clearing",
+      "debit": 0,
+      "credit": 2000
+     }
+    ]
+   },
+   {
+    "t": 1312.7,
+    "kind": "queued",
+    "event": "payment_intent.partially_refunded",
+    "attempts": 1
+   }
+  ],
+  "result": {
+   "payments": 1,
+   "charged": 2500,
+   "refunded": 2000,
+   "status": "partially_refunded"
+  }
+ },
+ "edited_books": {
+  "steps": [
+   {
+    "t": 0.1,
+    "kind": "request",
+    "name": "create",
+    "key": "create-9134c0a0",
+    "ms": 13.6,
+    "status": 201,
+    "reply": "{\"id\":\"pi_myarza4v2c2a8b53063345e4\",\"amount\":2500,\"amountCapturable\":0,\"amountReceived\":0,\"amountRefunded\":0,\"currency\":\"usd\",\"captureMethod\":\"automatic\",\"status\":\"requires_confirmation\",\"version\":1,\"metadata\":{},\"createdAt\":\"2026-12-30T23:37:47.023697963Z\",\"updatedAt\":\"2026-12-30T23:37:47.023697963Z\"}"
+   },
+   {
+    "t": 8.8,
+    "kind": "saved",
+    "event": "payment_intent.created"
+   },
+   {
+    "t": 13.8,
+    "kind": "request",
+    "name": "confirm",
+    "key": "confirm-1ecbab5b",
+    "ms": 7.7,
+    "status": 202,
+    "reply": "{\"id\":\"pi_myarza4v2c2a8b53063345e4\",\"amount\":2500,\"amountCapturable\":0,\"amountReceived\":0,\"amountRefunded\":0,\"currency\":\"usd\",\"captureMethod\":\"automatic\",\"status\":\"processing\",\"version\":2,\"metadata\":{},\"createdAt\":\"2026-12-30T23:37:47.023698Z\",\"updatedAt\":\"2026-12-30T23:37:47.033203213Z\"}"
+   },
+   {
+    "t": 17.8,
+    "kind": "saved",
+    "event": "provider.authorization.requested"
+   },
+   {
+    "t": 254.6,
+    "kind": "queued",
+    "event": "payment_intent.created",
+    "attempts": 1
+   },
+   {
+    "t": 517.8,
+    "kind": "queued",
+    "event": "provider.authorization.requested",
+    "attempts": 1
+   },
+   {
+    "t": 519.5,
+    "kind": "provider",
+    "answer": "accepted"
+   },
+   {
+    "t": 520.2,
+    "kind": "saved",
+    "event": "payment_intent.succeeded"
+   },
+   {
+    "t": 520.2,
+    "kind": "ledger",
+    "effect": "capture",
+    "entries": [
+     {
+      "account": "provider_clearing",
+      "debit": 2500,
+      "credit": 0
+     },
+     {
+      "account": "merchant_payable",
+      "debit": 0,
+      "credit": 2500
+     }
+    ]
+   },
+   {
+    "t": 795.9,
+    "kind": "queued",
+    "event": "payment_intent.succeeded",
+    "attempts": 1
+   },
+   {
+    "t": 1104.8,
+    "kind": "edit",
+    "sql": "update ledger_entries set credit = 9900",
+    "answer": "ledger history is immutable"
+   },
+   {
+    "t": 1688.7,
+    "kind": "edit",
+    "sql": "delete from ledger_entries",
+    "answer": "ledger history is immutable"
+   }
+  ],
+  "result": {
+   "payments": 1,
+   "charged": 2500,
+   "refunded": 0,
+   "status": "succeeded"
+  }
+ },
+ "provider_silent": {
+  "steps": [
+   {
+    "t": 0.1,
+    "kind": "request",
+    "name": "create",
+    "key": "create-b60ac360",
+    "ms": 10.4,
+    "status": 201,
+    "reply": "{\"id\":\"pi_myarzg6r8eed8f9b816f4328\",\"amount\":2500,\"amountCapturable\":0,\"amountReceived\":0,\"amountRefunded\":0,\"currency\":\"usd\",\"captureMethod\":\"automatic\",\"status\":\"requires_confirmation\",\"version\":1,\"metadata\":{},\"createdAt\":\"2026-12-30T23:37:54.867762425Z\",\"updatedAt\":\"2026-12-30T23:37:54.867762425Z\"}"
+   },
+   {
+    "t": 6.3,
+    "kind": "saved",
+    "event": "payment_intent.created"
+   },
+   {
+    "t": 10.6,
+    "kind": "request",
+    "name": "confirm",
+    "key": "confirm-ca09a3a3",
+    "ms": 7.2,
+    "status": 202,
+    "reply": "{\"id\":\"pi_myarzg6r8eed8f9b816f4328\",\"amount\":2500,\"amountCapturable\":0,\"amountReceived\":0,\"amountRefunded\":0,\"currency\":\"usd\",\"captureMethod\":\"automatic\",\"status\":\"processing\",\"version\":2,\"metadata\":{},\"createdAt\":\"2026-12-30T23:37:54.867762Z\",\"updatedAt\":\"2026-12-30T23:37:54.875649175Z\"}"
+   },
+   {
+    "t": 14.0,
+    "kind": "saved",
+    "event": "provider.authorization.requested"
+   },
+   {
+    "t": 225.1,
+    "kind": "queued",
+    "event": "payment_intent.created",
+    "attempts": 1
+   },
+   {
+    "t": 496.0,
+    "kind": "queued",
+    "event": "provider.authorization.requested",
+    "attempts": 1
+   },
+   {
+    "t": 498.7,
+    "kind": "provider",
+    "answer": "accepted"
+   },
+   {
+    "t": 1518.3,
+    "kind": "saved",
+    "event": "payment_intent.succeeded"
+   },
+   {
+    "t": 1518.3,
+    "kind": "ledger",
+    "effect": "capture",
+    "entries": [
+     {
+      "account": "provider_clearing",
+      "debit": 2500,
+      "credit": 0
+     },
+     {
+      "account": "merchant_payable",
+      "debit": 0,
+      "credit": 2500
+     }
+    ]
+   },
+   {
+    "t": 6075.8,
+    "kind": "queued",
+    "event": "payment_intent.succeeded",
+    "attempts": 1
+   }
+  ],
+  "result": {
+   "payments": 1,
+   "charged": 2500,
+   "refunded": 0,
+   "status": "succeeded"
+  }
+ },
+ "crash": {
+  "steps": [
+   {
+    "t": 0.1,
+    "kind": "request",
+    "name": "create",
+    "key": "create-3f2365f7",
+    "ms": 99.9,
+    "status": 201,
+    "reply": "{\"id\":\"pi_myarzl2m50fc588d3e2940ac\",\"amount\":2500,\"amountCapturable\":0,\"amountReceived\":0,\"amountRefunded\":0,\"currency\":\"usd\",\"captureMethod\":\"automatic\",\"status\":\"requires_confirmation\",\"version\":1,\"metadata\":{},\"createdAt\":\"2026-12-30T23:38:01.198638011Z\",\"updatedAt\":\"2026-12-30T23:38:01.198638011Z\"}"
+   },
+   {
+    "t": 85.9,
+    "kind": "saved",
+    "event": "payment_intent.created"
+   },
+   {
+    "t": 100.1,
+    "kind": "request",
+    "name": "confirm",
+    "key": "confirm-996c7fef",
+    "ms": 10.8,
+    "status": 202,
+    "reply": "{\"id\":\"pi_myarzl2m50fc588d3e2940ac\",\"amount\":2500,\"amountCapturable\":0,\"amountReceived\":0,\"amountRefunded\":0,\"currency\":\"usd\",\"captureMethod\":\"automatic\",\"status\":\"processing\",\"version\":2,\"metadata\":{},\"createdAt\":\"2026-12-30T23:38:01.198638Z\",\"updatedAt\":\"2026-12-30T23:38:01.217654219Z\"}"
+   },
+   {
+    "t": 105.7,
+    "kind": "saved",
+    "event": "provider.authorization.requested"
+   },
+   {
+    "t": 317.5,
+    "kind": "killed"
+   },
+   {
+    "t": 4490.1,
+    "kind": "queued",
+    "event": "payment_intent.created",
+    "attempts": 1
+   },
+   {
+    "t": 4696.9,
+    "kind": "restarted"
+   },
+   {
+    "t": 4755.5,
+    "kind": "queued",
+    "event": "provider.authorization.requested",
+    "attempts": 1
+   },
+   {
+    "t": 15396.8,
+    "kind": "provider",
+    "answer": "accepted"
+   },
+   {
+    "t": 15406.7,
+    "kind": "saved",
+    "event": "payment_intent.succeeded"
+   },
+   {
+    "t": 15406.7,
+    "kind": "ledger",
+    "effect": "capture",
+    "entries": [
+     {
+      "account": "provider_clearing",
+      "debit": 2500,
+      "credit": 0
+     },
+     {
+      "account": "merchant_payable",
+      "debit": 0,
+      "credit": 2500
+     }
+    ]
+   },
+   {
+    "t": 15460.4,
+    "kind": "queued",
+    "event": "payment_intent.succeeded",
+    "attempts": 1
+   }
+  ],
+  "result": {
+   "payments": 1,
+   "charged": 2500,
+   "refunded": 0,
+   "status": "succeeded"
+  }
+ },
+ "lost_message": {
+  "steps": [
+   {
+    "t": 0.1,
+    "kind": "request",
+    "name": "create",
+    "key": "create-247596a8",
+    "ms": 161.1,
+    "status": 201,
+    "reply": "{\"id\":\"pi_myarzx26b8db3bff6e394247\",\"amount\":2500,\"amountCapturable\":0,\"amountReceived\":0,\"amountRefunded\":0,\"currency\":\"usd\",\"captureMethod\":\"automatic\",\"status\":\"requires_confirmation\",\"version\":1,\"metadata\":{},\"createdAt\":\"2026-12-30T23:38:16.734950212Z\",\"updatedAt\":\"2026-12-30T23:38:16.734950212Z\"}"
+   },
+   {
+    "t": 152.2,
+    "kind": "saved",
+    "event": "payment_intent.created"
+   },
+   {
+    "t": 252.3,
+    "kind": "queued",
+    "event": "payment_intent.created",
+    "attempts": 1
+   },
+   {
+    "t": 546.1,
+    "kind": "request",
+    "name": "confirm",
+    "key": "confirm-17a14c99",
+    "ms": 97.9,
+    "status": 202,
+    "reply": "{\"id\":\"pi_myarzx26b8db3bff6e394247\",\"amount\":2500,\"amountCapturable\":0,\"amountReceived\":0,\"amountRefunded\":0,\"currency\":\"usd\",\"captureMethod\":\"automatic\",\"status\":\"processing\",\"version\":2,\"metadata\":{},\"createdAt\":\"2026-12-30T23:38:16.734950Z\",\"updatedAt\":\"2026-12-30T23:38:17.210417254Z\"}"
+   },
+   {
+    "t": 626.0,
+    "kind": "saved",
+    "event": "provider.authorization.requested"
+   },
+   {
+    "t": 645.1,
+    "kind": "queued",
+    "event": "provider.authorization.requested",
+    "attempts": 0
+   },
+   {
+    "t": 1131.8,
+    "kind": "dropped"
+   },
+   {
+    "t": 123396.5,
+    "kind": "provider",
+    "answer": "accepted"
+   },
+   {
+    "t": 123454.9,
+    "kind": "saved",
+    "event": "payment_intent.succeeded"
+   },
+   {
+    "t": 123454.9,
+    "kind": "ledger",
+    "effect": "capture",
+    "entries": [
+     {
+      "account": "provider_clearing",
+      "debit": 2500,
+      "credit": 0
+     },
+     {
+      "account": "merchant_payable",
+      "debit": 0,
+      "credit": 2500
+     }
+    ]
+   },
+   {
+    "t": 124011.2,
+    "kind": "queued",
+    "event": "payment_intent.succeeded",
+    "attempts": 1
+   }
+  ],
+  "result": {
+   "payments": 1,
+   "charged": 2500,
+   "refunded": 0,
+   "status": "succeeded"
+  }
+ }
+}

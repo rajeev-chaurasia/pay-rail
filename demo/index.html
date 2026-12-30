@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PayRail: break a payment and watch the money stay right</title>
+    <meta
+      name="description"
+      content="Recorded runs of PayRail, a Java payment service that charges once when requests repeat, replies get lost and servers crash."
+    />
+    <link rel="icon" href="icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&family=Overpass+Mono:wght@400;600&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="sign">
+      <div class="wide">
+        <a class="brand" href="./"
+          ><img src="icon.svg" alt="" width="34" height="34" />PayRail</a
+        >
+        <p>
+          Built by
+          <a href="https://github.com/rajeev-chaurasia">Rajeev Chaurasia</a>
+        </p>
+        <a href="https://github.com/rajeev-chaurasia/pay-rail">Code on GitHub</a>
+      </div>
+      <div class="wide">
+        <h1>Break a $25 payment</h1>
+        <p>
+          PayRail is a payment service in Java. Pick what goes wrong, and follow
+          the money.
+        </p>
+      </div>
+    </header>
+
+    <main class="wide">
+      <nav id="faults" aria-label="What goes wrong"></nav>
+
+      <section class="trip" aria-label="Recorded payment">
+        <div class="switch" id="switch" role="group" aria-label="Retry key"></div>
+        <div id="map"></div>
+        <div class="now">
+          <button id="play" type="button"></button>
+          <p id="say" role="status"></p>
+        </div>
+        <div class="under">
+          <ol id="stops"></ol>
+          <aside class="ticket" id="ticket" aria-label="Result"></aside>
+        </div>
+        <details class="wire">
+          <summary id="wire-title">What was sent and returned</summary>
+          <pre id="wire"></pre>
+        </details>
+      </section>
+    </main>
+
+    <section class="why">
+      <div class="wide">
+        <h2>Why it charges once</h2>
+        <ul>
+          <li>
+            <svg viewBox="0 0 64 40" aria-hidden="true">
+              <path class="a" d="M4 8h18c8 0 8 12 16 12h22M4 20h56M4 32h18c8 0 8-12 16-12" />
+              <circle cx="40" cy="20" r="6" />
+            </svg>
+            <h3>One key, one answer</h3>
+            <p>
+              A repeated request gets the saved answer back, byte for byte. A
+              changed amount under the same key is refused.
+            </p>
+          </li>
+          <li>
+            <svg viewBox="0 0 64 40" aria-hidden="true">
+              <path class="c" d="M4 14h56M4 26h56" />
+              <rect x="22" y="6" width="20" height="28" rx="10" />
+            </svg>
+            <h3>All saved, or nothing</h3>
+            <p>
+              The payment, its answer, the books and the outgoing message are
+              saved in one database transaction.
+            </p>
+          </li>
+          <li>
+            <svg viewBox="0 0 64 40" aria-hidden="true">
+              <path class="b" d="M4 28h56" />
+              <path class="b thin" d="M14 28V16c0-6 4-8 8-8h20c5 0 8 3 8 8v12" />
+              <circle cx="14" cy="28" r="6" /><circle cx="50" cy="28" r="6" />
+            </svg>
+            <h3>Nothing is left waiting</h3>
+            <p>
+              If a message disappears, PayRail finds the stuck payment and asks
+              the provider itself.
+            </p>
+          </li>
+        </ul>
+        <h2>Tested at scale</h2>
+        <dl>
+          <div>
+            <dt>repeated, conflicting and lost-reply requests, with no duplicate line in the books</dt>
+            <dd>1,000,000</dd>
+          </div>
+          <div>
+            <dt>payment records moved to a new table layout, every one compared, none different</dt>
+            <dd>100,000,000</dd>
+          </div>
+        </dl>
+        <p>
+          Measured in October 2026 on a 32-core cloud machine with generated
+          payments.
+          <a href="https://github.com/rajeev-chaurasia/pay-rail#results">How it was measured</a>
+        </p>
+        <p>
+          The payments on this page were recorded from the real service on a
+          laptop and are slowed down here. The card provider is simulated, and no
+          real money moves.
+        </p>
+      </div>
+    </section>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
