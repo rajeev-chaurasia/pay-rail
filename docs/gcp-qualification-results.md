@@ -8,7 +8,7 @@ production readiness. Failed attempts remain retained.
 ## Environment and ownership
 
 Run `q-20261014092401-2304be` used an isolated VPC/subnet in
-`medi-agent-490106`, zone `us-central1-a`. The source host was n1-standard-32
+a Google Cloud project, zone `us-central1-a`. The source host was n1-standard-32
 (32 vCPU, 120 GiB RAM, 400 GiB SSD); the separate generator was e2-standard-8
 (8 vCPU, 32 GiB RAM, 30 GiB balanced disk). Four application replicas shared
 PostgreSQL 16.6, Kafka 3.9.0 with 12 partitions, Redis 7.4.1 and an nginx gateway.
@@ -17,11 +17,11 @@ The API was reachable only inside the run network. Neither VM had a service
 account or OAuth scopes. No project SSH metadata, IAM, existing service secrets
 or production deployment was changed.
 
-The user authorized a US$25 cap and six-hour limit. Both VMs had an absolute
+The run had a US$25 cap and a six-hour limit. Both VMs had an absolute
 15:24:02 UTC deletion backstop and auto-delete boot disks. The ownership manifest
 checks resource IDs and run markers before deletion. The lifecycle record
 contains cleanup time and the before/after identities of the existing
-`mediagent-backend` service. Estimated resources cost about US$2/hour plus small
+service in the same project. Estimated resources cost about US$2/hour plus small
 transfer/address charges; this is a sizing estimate, not an observed invoice
 or a project-wide billing hard cap.
 

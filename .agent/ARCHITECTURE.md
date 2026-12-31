@@ -36,7 +36,7 @@ idempotency. See `docs/playground.md` for recovery and snapshot limitations.
 
 Provider retry exhaustion publishes acknowledged quarantine records before
 recovery can resolve the failed offset. Publication failure leaves recovery
-unresolved. A quarantined payment is not marked failed or settled; operator
-reconciliation decides subsequent replay. The production profile uses separate
+unresolved. A payment still processing after two minutes is
+finished by asking the provider again under its stable key. The production profile uses separate
 DDL/runtime identities and private management endpoints. See
 `docs/production-readiness.md` and `docs/adr/001-security-runtime-upgrade.md`.

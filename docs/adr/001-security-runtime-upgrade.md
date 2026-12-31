@@ -2,11 +2,10 @@
 
 ## Decision
 
-Use Spring Boot 4.1.1 and Springdoc 3.1.1. Pin patched Jackson 2/3 BOMs,
-Tomcat and LZ4 versions where the managed defaults still have reported fixes.
-The runtime image updates the two OS packages with available fixes, keeps its
-non-root Java entrypoint and removes the unused
-base-image Pebble service-manager binary.
+Use Spring Boot 4.1.4 and Springdoc 3.1.1. Pin patched LZ4 and Snappy versions
+where the managed defaults still have reported fixes. The runtime image installs
+the current OS security updates when it is built, keeps its non-root Java
+entrypoint and removes the unused base-image Pebble service-manager binary.
 
 The Jackson 2 compatibility module remains the explicit MVC and application
 mapper for the existing domain and fingerprint code. Configuration moves to
@@ -40,5 +39,5 @@ and four committed objects. Repeat load studies describe their own source and
 image identities; old observations do not certify a later dependency snapshot.
 
 Sources: [Spring Boot JSON compatibility](https://docs.spring.io/spring-boot/reference/features/json.html),
-[Spring Boot 4.1.1](https://github.com/spring-projects/spring-boot/releases/tag/v4.1.1),
+[Spring Boot 4.1.4](https://github.com/spring-projects/spring-boot/releases/tag/v4.1.4),
 [Spring MVC advisory](https://github.com/advisories/GHSA-pc63-qcmh-9cmg).

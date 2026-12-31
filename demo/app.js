@@ -191,7 +191,7 @@ let run = fault;
 let at = 0;
 let playing = 0;
 
-const P = (a, c) => (narrow.matches ? [122 + c * 0.86, 44 + a * 0.66] : [a, 150 + c]);
+const P = (a, c) => (narrow.matches ? [122 + c * 0.99, 44 + a * 0.66] : [a, 150 + c]);
 const gap = (n, edge) => (n <= 2 ? 27 : edge === "books" ? 5.5 : 15);
 const offset = (i, n, edge) => (i - (n - 1) / 2) * gap(n, edge);
 const lanes = (edge) => run.lanes?.[edge] ?? 1;
@@ -214,7 +214,7 @@ function track(edge, i) {
 }
 
 function drawMap() {
-  const box = narrow.matches ? "0 0 380 692" : used("around") ? "30 28 940 344" : "30 44 940 328";
+  const box = narrow.matches ? "0 16 380 654" : used("around") ? "30 28 940 344" : "30 44 940 328";
   const width = (edge) => (lanes(edge) <= 2 ? 13 : edge === "books" ? 3 : 8);
   const tracks = Object.keys(edges)
     .filter((e) => e !== "around" || used(e))
@@ -379,8 +379,8 @@ function open(next, moving = true) {
   run = next;
   $("switch").hidden = !fault.without;
   $("switch").innerHTML = [
-    [fault, "Same key on every try"],
-    [fault.without, "New key on every try"],
+    [fault, "Same key each time"],
+    [fault.without, "New key each time"],
   ]
     .map(([r, label]) => `<button type="button" aria-pressed="${r === run}">${label}</button>`)
     .join("");
@@ -409,7 +409,9 @@ $("faults").innerHTML = faults
   .join("");
 $("faults").addEventListener("click", (e) => {
   const button = e.target.closest("button");
-  if (button) choose(faults[[...$("faults").children].indexOf(button)]);
+  if (!button) return;
+  choose(faults[[...$("faults").children].indexOf(button)]);
+  if (narrow.matches) document.querySelector(".trip").scrollIntoView({ behavior: still.matches ? "auto" : "smooth" });
 });
 $("switch").addEventListener("click", (e) => {
   const button = e.target.closest("button");

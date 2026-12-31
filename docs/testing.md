@@ -36,12 +36,13 @@ readiness, or the qualification-scale figures in the project plan.
 | Admin token and batch bounds | HTTP migration tests | Pass |
 | Backfill resume and concurrent source writes | PostgreSQL checkpoint/reconciliation tests | Pass |
 | Diverged migration target and read gate fallback | Gate rejection and full response comparison | Pass |
+| Declined card and lost provider command | PostgreSQL payment tests | Pass |
 | Redis concurrent quota, TTL and 429 header | Real Redis HTTP tests | Pass |
 | Redis outage and recovery | Paused test-owned Redis plus real HTTP checks | Pass |
 | Currency minor-unit display, including JPY | Native browser-module tests | Pass |
 | Evidence validator detects corrupted financial observations | Nine adversarial validator tests | Pass |
 
-The Java suite contains 27 PostgreSQL integration tests, 2 real Redis tests,
+The Java suite contains 29 PostgreSQL integration tests, 2 real Redis tests,
 2 production-configuration tests, 1 dispatcher test and 2 quarantine tests.
 Several tests cover a matrix of request outcomes, so test count is not flow count.
 The Redis test checks the configured TTL; it does not wait a full minute to

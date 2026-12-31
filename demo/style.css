@@ -118,11 +118,12 @@ h3 { font-size: 19px; font-weight: 700; }
   .sign .wide:first-child { flex-wrap: wrap; gap: 0 18px; padding-block: 14px 6px; }
   .brand { width: 100%; }
   .sign .wide:first-child p { margin: 0; }
+  .sign .wide + .wide { padding-top: 14px; }
   #faults { grid-template-columns: 1fr 1fr; }
   #faults button { gap: 6px; font-size: 15.5px; }
   #map { max-width: 400px; margin: 8px auto 0; }
   .switch { display: flex; }
-  .switch button { flex: 1; padding-inline: 8px; text-align: center; font-size: 15.5px; }
+  .switch button { flex: 1; padding-inline: 4px; text-align: center; font-size: 15px; }
   .now { flex-direction: row-reverse; justify-content: space-between; min-height: 104px; gap: 12px; }
   .now p { font-size: 19px; }
   #play { min-width: 0; padding: 0 14px; }

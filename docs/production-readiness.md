@@ -19,7 +19,7 @@ Production approval requires the measured gates below and an operator review.
   enabled admission control. Database statements, lock acquisition and idle
   transactions have explicit production timeouts. It rejects superusers, elevated roles, schema
   creators and membership in public-table owner roles.
-- Schema changes run under a separate migration identity. The concurrent V3/V4
+- Schema changes run under a separate migration identity. The concurrent V3/V4/V6
   indexes use nontransactional execution and session advisory locking, with a
   five-second lock timeout. Inspect invalid indexes after an interrupted build;
   an authorized operator must remove the invalid artifact and repair migration

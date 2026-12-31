@@ -15,7 +15,8 @@ retain their original workload and resource limits.
   the running quota; rejected requests are not successful payment throughput.
 - Outbox publication uses bounded batches of independent aggregate heads. Broker acknowledgement
   ambiguity may produce duplicates; consumers need durable deduplication.
-- Provider failures use bounded retries and acknowledged quarantine. Production
+- Provider failures use bounded retries and acknowledged quarantine, and stuck
+  payments are finished after two minutes. Production
   still needs alerting, restricted quarantine access, retention review and an
   operator reconciliation/replay drill.
 - Local migration checks do not establish behavior at 100 million objects,
