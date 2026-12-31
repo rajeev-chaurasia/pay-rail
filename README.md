@@ -4,9 +4,9 @@
 
 A payment service in Java that charges once, even when buttons are pressed twice, replies get lost and servers crash.
 
-**[Try the demo](https://payrail.vercel.app)**: pick what goes wrong with a $25 payment and follow the money. Every run was recorded from the real service.
+**[Try the demo](https://pay-rail.vercel.app)**: pick what goes wrong with a $25 payment and follow the money. Every run was recorded from the real service.
 
-[![Eight presses of Pay become one $25 charge](docs/assets/demo.png)](https://payrail.vercel.app)
+[![Eight presses of Pay become one $25 charge](docs/assets/demo.png)](https://pay-rail.vercel.app)
 
 ## What it survives
 
