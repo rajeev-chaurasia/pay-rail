@@ -1,9 +1,6 @@
 # Contributing to PayRail
 
-Read [AGENTS.md](AGENTS.md), [.agent/TASKS.md](.agent/TASKS.md),
-[.agent/PROJECT.md](.agent/PROJECT.md),
-[.agent/ARCHITECTURE.md](.agent/ARCHITECTURE.md) and
-[.agent/CODING_STANDARDS.md](.agent/CODING_STANDARDS.md) before changing behavior.
+Read the [design notes](docs/design.md) before changing behavior.
 
 ## Setup and checks
 
